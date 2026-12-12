@@ -18,7 +18,7 @@
 <div class="board">
   @if($session->is_open)
   <div class="qrbox">
-    <div class="ring"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle id="arc" cx="27" cy="27" r="23" fill="none" stroke="#e9a820" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg><span id="left">30</span></div>
+    <div class="ring"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle id="arc" cx="27" cy="27" r="23" fill="none" stroke="#e9a820" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg><span id="left">{{ \App\Models\AttendanceSession::step() }}</span></div>
     <div class="qr" id="qr"></div>
     <div class="digits" id="code">––– –––</div>
     <small style="color:#9fb3d3">{{ __('ស្កែន ឬបញ្ចូលកូដនេះ · ផ្លាស់ប្តូរគ្រប់ ') }}{{ \App\Models\AttendanceSession::step() }} {{ __('វិនាទី') }}</small>
@@ -52,7 +52,10 @@
           @forelse($c->students as $s)
             @php $r = $records->get($s->id); @endphp
             <tr class="attendance-row status-{{ $r?->status ?? 'none' }}" data-id="{{ $s->id }}">
-              <td><div class="student-cell"><div class="ava">{{ $s->initials() }}</div><b>{{ $s->name }}</b></div></td>
+              <td><div class="student-cell">
+                @if($s->profile_photo_url)<img class="ava ava-photo" src="{{ $s->profile_photo_url }}" alt="{{ $s->name }}">@else<div class="ava">{{ $s->initials() }}</div>@endif
+                <b>{{ $s->name }}</b>
+              </div></td>
               <td>{{ $s->code ?? '—' }}</td>
               <td class="attendance-time">{{ $r && $r->checked_at ? $r->checked_at->format('d/m/Y H:i') : '—' }}</td>
               @foreach($statusLabels as $status => $label)
@@ -83,7 +86,7 @@
 <script>
 (function(){
   var qr=new QRCode(document.getElementById('qr'),{text:'init',width:260,height:260,correctLevel:QRCode.CorrectLevel.M});
-  var last='',left=30,step=30;
+  var last='',left={{ \App\Models\AttendanceSession::step() }},step={{ \App\Models\AttendanceSession::step() }};
   function tick(){ left=Math.max(0,left-1); document.getElementById('left').textContent=left;
     document.getElementById('arc').style.strokeDashoffset=144.5*(1-left/step); if(left<=0) poll(); }
   function poll(){

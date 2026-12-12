@@ -1,15 +1,29 @@
 <?php
 
 use App\Http\Controllers\ApiController;
+use App\Http\Controllers\StudentApiController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::post('/login', [ApiController::class, 'login'])->middleware('throttle:5,1');
 
+    Route::prefix('auth')->group(function () {
+        Route::post('/login', [StudentApiController::class, 'login'])->middleware('throttle:5,1');
+        Route::middleware('auth:sanctum')->group(function () {
+            Route::post('/logout', [StudentApiController::class, 'logout']);
+            Route::get('/me', [StudentApiController::class, 'me']);
+            Route::post('/profile/photo', [ProfileController::class, 'update']);
+            Route::delete('/profile/photo', [ProfileController::class, 'destroy']);
+        });
+    });
+
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', [ApiController::class, 'me']);
         Route::post('/logout', [ApiController::class, 'logout']);
         Route::get('/dashboard', [ApiController::class, 'dashboard']);
+        Route::post('/profile/photo', [ProfileController::class, 'update']);
+        Route::delete('/profile/photo', [ProfileController::class, 'destroy']);
 
         Route::get('/courses', [ApiController::class, 'courses']);
         Route::get('/courses/next-code', [ApiController::class, 'nextCourseCode'])
@@ -53,5 +67,13 @@ Route::prefix('v1')->group(function () {
             ->middleware('role:admin');
         Route::post('/users', [ApiController::class, 'createUser'])
             ->middleware('role:admin');
+
+        Route::middleware('role:student')->group(function () {
+            Route::get('/student/home', [StudentApiController::class, 'home']);
+            Route::get('/student/courses', [StudentApiController::class, 'courses']);
+            Route::get('/student/history', [StudentApiController::class, 'history']);
+            Route::get('/sessions/open', [StudentApiController::class, 'openSessionsApi']);
+            Route::post('/scan/check-in', [StudentApiController::class, 'checkIn']);
+        });
     });
 });

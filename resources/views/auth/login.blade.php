@@ -12,7 +12,7 @@
     <div class="brand"><img class="logo" src="{{ asset('images/beltei-logo.png') }}" alt="BELTEI International University"><div><b>BELTEI International University</b><small>Attendance Management System</small></div></div>
     <div style="position:relative;z-index:1">
       <h1>{{ __('កត់វត្តមាន ឲ្យលឿន ច្បាស់ និងមិនអាចក្លែងបាន') }}</h1>
-      <p>{{ __('QR Code ដែលផ្លាស់ប្តូរគ្រប់ ៣០ វិនាទី ការត្រួតពិនិត្យទីតាំង និងឧបករណ៍ ជំនួសការចុះហត្ថលេខាលើក្រដាស។') }}</p>
+      <p>{{ __('QR Code ដែលផ្លាស់ប្តូរគ្រប់ ១ នាទី ការត្រួតពិនិត្យទីតាំង និងឧបករណ៍ ជំនួសការចុះហត្ថលេខាលើក្រដាស។') }}</p>
     </div>
     <small style="color:#8ea5cb">Laravel · MySQL · Bachelor Thesis Project</small>
   </section>

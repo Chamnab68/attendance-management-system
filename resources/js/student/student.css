@@ -1,0 +1,200 @@
+:root {
+  --f7-theme-color: #10284a;
+  --f7-bars-bg-color: #ffffff;
+  --f7-font-family: 'Kantumruy Pro', sans-serif;
+  --gold: #e9a820;
+  --navy: #10284a;
+}
+body { margin: 0; font-family: 'Kantumruy Pro', sans-serif; background: #eef2f7; color: #17243a; }
+.student-page { background: #eef2f7; }
+.phone-shell { max-width: 480px; min-height: 100vh; margin: 0 auto; padding: 0 16px 96px; background: #f7f9fc; box-sizing: border-box; }
+.app-header { min-height: 82px; padding: 18px 4px 12px; display: flex; align-items: center; justify-content: space-between; color: var(--navy); box-sizing: border-box; }
+.app-header small { display: block; margin-bottom: 2px; color: #718096; font-size: 14px; }
+.header-avatar { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #10284a, #1d4378); color: #fff; font-size: 20px; font-weight: 800; box-shadow: 0 8px 18px rgba(16,40,74,.18); }
+.header-avatar-photo { object-fit: cover; border: 2px solid #fff; }
+.app-header h1, .login-brand h1 { margin: 0; font-size: 24px; }
+.login-shell { display: flex; flex-direction: column; justify-content: center; }
+.login-brand { text-align: center; margin-bottom: 18px; }
+.login-brand img { width: 82px; height: 82px; object-fit: contain; }
+.login-brand p { color: #718096; }
+.login-list { background: #fff; border-radius: 16px; }
+.open-card { border-left: 5px solid var(--gold); background: #fff; }
+.open-card h2 { margin: 6px 0 2px; }
+.open-label { color: #b37a00; font-weight: 700; }
+.course-card { cursor: pointer; }
+.course-row, .history-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.history-row small { display: block; color: #7a8799; }
+.danger { color: #d33; }
+.status-pill { border-radius: 999px; padding: 4px 9px; font-size: 12px; background: #edf1f7; white-space: nowrap; }
+.status-pill.present { background: #dff4e7; color: #287a47; }
+.status-pill.late { background: #fff1ce; color: #946500; }
+.status-pill.permission { background: #dcecff; color: #215b94; }
+.status-pill.absent { background: #ffe0e0; color: #9b2c2c; }
+.gold-button { --f7-button-bg-color: var(--gold); --f7-button-text-color: #10284a; font-weight: 700; }
+.navy-button { --f7-button-bg-color: var(--navy); }
+.error-card { background: #ffe7e7; color: #9b2c2c; }
+.success-card { background: #def4e6; color: #287a47; }
+.profile-card { text-align: center; padding: 24px 12px; }
+.avatar { width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--gold); font-size: 32px; }
+.qr-reader { max-width: 420px; margin: 0 auto; overflow: hidden; }
+.geo-text { font-size: 13px; color: #667085; text-align: center; }
+.student-bottom-nav {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  height: calc(72px + env(safe-area-inset-bottom));
+  padding: 7px 6px env(safe-area-inset-bottom);
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: rgba(255,255,255,.96);
+  border-top: 1px solid #e6ebf2;
+  box-shadow: 0 -8px 24px rgba(16,40,74,.08);
+  backdrop-filter: blur(14px);
+  box-sizing: border-box;
+}
+.nav-item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #7b8697;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 11px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.nav-icon {
+  width: 34px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-family: sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+.nav-item.active { color: #10284a; }
+.nav-item.active .nav-icon { background: #fff2c8; color: #9a6a00; }
+.open-card, .course-card, .history-row, .profile-card { border: 0; border-radius: 18px; box-shadow: 0 8px 24px rgba(16,40,74,.07); }
+.open-card { background: linear-gradient(135deg, #10284a 0%, #1c456f 100%); color: #fff; padding: 18px; }
+.open-card .open-label { color: #f7cf64; }
+.open-card p { color: #cbd7e8; }
+.open-card .gold-button { margin-top: 10px; }
+.course-card { background: #fff; }
+.status-pill { font-family: 'Kantumruy Pro', sans-serif; }
+.login-shell { background: linear-gradient(180deg, #edf3fb 0, #f8fafc 58%, #eef2f7 100%); justify-content: flex-start; padding-top: 12vh; }
+.login-brand { margin-bottom: 28px; }
+.login-brand img { width: 104px; height: 104px; margin-bottom: 8px; filter: drop-shadow(0 12px 18px rgba(16,40,74,.12)); }
+.login-brand h1 { font-size: 28px; color: #10284a; }
+.login-brand p { margin: 5px 0 0; }
+.login-list { margin: 0 4px; border-radius: 18px; box-shadow: 0 10px 30px rgba(16,40,74,.08); overflow: hidden; }
+.login-shell form .block { padding-inline: 4px; }
+.login-fields {
+  display: grid;
+  gap: 12px;
+  margin: 0 4px;
+}
+.login-fields label {
+  display: grid;
+  gap: 7px;
+  color: #4d5b70;
+  font-size: 13px;
+  font-weight: 700;
+}
+.login-fields input {
+  width: 100%;
+  height: 54px;
+  border: 1px solid #dde5ef;
+  border-radius: 14px;
+  background: #fff;
+  padding: 0 15px;
+  box-sizing: border-box;
+  color: #10284a;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 16px;
+  box-shadow: 0 6px 18px rgba(16,40,74,.05);
+  outline: none;
+}
+.login-fields input:focus { border-color: #e9a820; box-shadow: 0 0 0 3px rgba(233,168,32,.14); }
+.profile-photo {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  border: 5px solid #fff;
+  box-shadow: 0 10px 24px rgba(16,40,74,.16);
+  display: block;
+}
+.profile-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.profile-message { color: #287a47; font-size: 13px; }
+.qr-image-button {
+  min-height: 44px;
+  margin: 0 16px 12px;
+  border: 1px solid #ccd6e4;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #10284a;
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qr-image-button input { display: none; }
+.qr-action-button {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qr-action-button.navy { background: #10284a; color: #fff; }
+.qr-action-button.light { background: #fff; color: #10284a; border: 1px solid #ccd6e4; }
+.qr-fallback-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 16px 12px;
+}
+.qr-url-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin: 0 16px 12px;
+}
+.qr-url-form input {
+  min-width: 0;
+  height: 44px;
+  border: 1px solid #ccd6e4;
+  border-radius: 9px;
+  padding: 0 10px;
+  font-family: 'Kantumruy Pro', sans-serif;
+}
+.qr-url-form button {
+  border: 0;
+  border-radius: 9px;
+  padding: 0 10px;
+  background: #e9a820;
+  color: #10284a;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-weight: 700;
+}
+@media (min-width: 700px) {
+  .phone-shell { border-left: 1px solid #dde3ec; border-right: 1px solid #dde3ec; box-shadow: 0 10px 40px rgba(16,40,74,.08); }
+}

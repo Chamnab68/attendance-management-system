@@ -17,7 +17,8 @@ class AuthController extends Controller
         if (Auth::attempt($cred, $r->boolean('remember'))) {
             $r->session()->regenerate();
             AuditLog::record('login');
-            return redirect()->intended('/dashboard');
+            $destination = auth()->user()->isStudent() ? '/app' : '/dashboard';
+            return redirect()->intended($destination);
         }
 
         AuditLog::record('login_failed', $r->email);

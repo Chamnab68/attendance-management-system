@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Services\CheckInException;
+use App\Services\CheckInService;
 
 class ApiController extends Controller
 {
@@ -334,57 +336,25 @@ class ApiController extends Controller
         $data = $request->validate([
             'session_id' => 'required|exists:attendance_sessions,id',
             'code' => 'required|digits:6',
-            'lat' => 'nullable|numeric',
-            'lng' => 'nullable|numeric',
+            'lat' => 'nullable|numeric|between:-90,90',
+            'lng' => 'nullable|numeric|between:-180,180',
             'fp' => 'nullable|string|max:255',
         ]);
-        $session = AttendanceSession::with('course')->findOrFail($data['session_id']);
-
-        abort_unless($session->acceptsNow(), 422, 'Session closed or check-in time expired.');
-        abort_unless($session->course->students()->where('users.id', $user->id)->exists(), 422, 'Student is not enrolled.');
-        abort_unless($session->validCode($data['code']), 422, 'Code is invalid or expired.');
-
-        $existing = Attendance::where(['session_id' => $session->id, 'user_id' => $user->id])
-            ->whereIn('status', ['present', 'late'])->exists();
-        abort_if($existing, 409, 'Attendance already recorded.');
-
-        $prefixes = config('attendance.allowed_ip_prefixes');
-        abort_if($prefixes && !collect($prefixes)->contains(fn ($prefix) => str_starts_with($request->ip(), $prefix)),
-            422, 'Please connect to the university Wi-Fi.');
-
-        $distance = null;
-        if ($session->lat !== null && $session->radius) {
-            abort_unless($request->filled(['lat', 'lng']), 422, 'Location is required.');
-            $distance = $this->haversine((float) $session->lat, (float) $session->lng, (float) $data['lat'], (float) $data['lng']);
-            abort_if($distance > $session->radius, 422, "You are {$distance} meters away.");
+        try {
+            $attendance = app(CheckInService::class)->checkIn($request, $user, $data);
+            return response()->json([
+                'attendance' => $attendance,
+                'status' => $attendance->status,
+                'message' => $attendance->status === 'late'
+                    ? __('បានកត់វត្តមាន (យឺត)')
+                    : __('បានកត់វត្តមានដោយជោគជ័យ ✓'),
+            ], 201);
+        } catch (CheckInException $e) {
+            return response()->json([
+                'message' => $e->getMessage(),
+                'errors' => ['code' => [$e->getMessage()]],
+            ], $e->status);
         }
-
-        $device = $request->filled('fp') ? hash('sha256', $data['fp'].'|'.$request->userAgent()) : null;
-        if (config('attendance.device_binding') && $device) {
-            abort_if($user->device_hash && !hash_equals($user->device_hash, $device), 422, 'Device does not match this account.');
-            abort_if(Attendance::where('session_id', $session->id)->where('device_hash', $device)->where('user_id', '!=', $user->id)->exists(),
-                422, 'Device is already used by another student.');
-            if (!$user->device_hash) {
-                $user->update(['device_hash' => $device]);
-            }
-        }
-
-        $late = now()->greaterThan($session->starts_at->copy()->addMinutes($session->late_after));
-        $attendance = Attendance::updateOrCreate(
-            ['session_id' => $session->id, 'user_id' => $user->id],
-            [
-                'status' => $late ? 'late' : 'present',
-                'method' => 'qr',
-                'ip' => $request->ip(),
-                'device_hash' => $device,
-                'distance' => $distance,
-                'checked_at' => now(),
-                'note' => null,
-            ]
-        );
-        AuditLog::record('checkin', "session {$session->id} ".($late ? 'late' : 'present'));
-
-        return response()->json(['attendance' => $attendance, 'status' => $attendance->status], 201);
     }
 
     private function haversine(float $la1, float $lo1, float $la2, float $lo2): int

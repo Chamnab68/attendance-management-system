@@ -43,8 +43,14 @@
       </a>
     @endforeach
     <div class="me">
-      <div class="ava">{{ $u->initials() }}</div>
-      <div><b style="font-size:.9rem">{{ \Illuminate\Support\Str::limit($u->name, 16) }}</b><small>{{ __($u->roleLabel()) }}</small></div>
+      <a href="/profile" class="profile-link" title="{{ __('កែប្រែរូបប្រូហ្វាល់') }}">
+        @if($u->profile_photo_url)
+          <img class="ava ava-photo" src="{{ $u->profile_photo_url }}" alt="{{ $u->name }}">
+        @else
+          <div class="ava">{{ $u->initials() }}</div>
+        @endif
+      </a>
+      <a href="/profile" style="color:inherit;text-decoration:none"><b style="font-size:.9rem">{{ \Illuminate\Support\Str::limit($u->name, 16) }}</b><small>{{ __($u->roleLabel()) }}</small></a>
       <form method="post" action="/logout">@csrf<button type="submit">{{ __('ចាកចេញ') }}</button></form>
     </div>
   </aside>

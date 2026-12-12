@@ -24,16 +24,24 @@
   </form>
   @if($users)
     <div class="scroll"><table>
-      <tr><th>{{ __('អត្តលេខ') }}</th><th>{{ __('ឈ្មោះ') }}</th><th>{{ __('អ៊ីមែល') }}</th><th>{{ __('តួនាទី') }}</th><th>{{ __('មហាវិទ្យាល័យ / ជំនាញ') }}</th><th>{{ __('ឧបករណ៍') }}</th><th></th></tr>
+      <tr><th>{{ __('រូប') }}</th><th>{{ __('អត្តលេខ') }}</th><th>{{ __('ឈ្មោះ') }}</th><th>{{ __('អ៊ីមែល') }}</th><th>{{ __('តួនាទី') }}</th><th>{{ __('មហាវិទ្យាល័យ / ជំនាញ') }}</th><th>{{ __('ឧបករណ៍') }}</th><th></th></tr>
       @forelse($users as $x)
-      <tr><td>{{ $x->code ?? '—' }}</td><td><b>{{ $x->name }}</b></td><td>{{ $x->email }}</td><td><span class="pill">{{ $x->roleLabel() }}</span></td>
+      <tr>
+        <td>
+          @if($x->profile_photo_url)
+            <img class="ava ava-photo" src="{{ $x->profile_photo_url }}" alt="{{ $x->name }}">
+          @else
+            <div class="ava">{{ $x->initials() }}</div>
+          @endif
+        </td>
+        <td>{{ $x->code ?? '—' }}</td><td><b>{{ $x->name }}</b></td><td>{{ $x->email }}</td><td><span class="pill">{{ $x->roleLabel() }}</span></td>
         <td><small>{{ $x->faculty ?: '—' }}<br>{{ $x->major ?: '' }}</small></td>
         <td>{{ $x->device_hash ? __('ចងរួច') : '—' }}</td>
         <td class="row">
           @if($x->device_hash)<form method="post" action="/users/{{ $x->id }}/reset-device">@csrf<button class="btn sm ghost">{{ __('កំណត់ឧបករណ៍ឡើងវិញ') }}</button></form>@endif
           @if($x->id !== auth()->id())<form method="post" action="/users/{{ $x->id }}" data-confirm="{{ __('តើអ្នកចង់លុបគណនី :name មែនទេ?', ['name' => $x->name]) }}">@csrf @method('DELETE')<button class="btn sm danger">{{ __('លុប') }}</button></form>@endif
         </td></tr>
-      @empty<tr><td class="empty" colspan="7">{{ __('មិនមានគណនីត្រូវនឹងការស្វែងរក') }}</td></tr>
+      @empty<tr><td class="empty" colspan="8">{{ __('មិនមានគណនីត្រូវនឹងការស្វែងរក') }}</td></tr>
       @endforelse
     </table></div>
     <div class="paginate">{{ $users->links() }}</div>

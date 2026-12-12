@@ -61,3 +61,60 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 ## Interface languages
 
 The attendance interface supports Khmer and English. Choose a language from the selector on the sign-in page or in the sidebar; the selection is saved for your session. English interface strings are maintained in `lang/en.json`.
+
+## BELTEI Student PWA
+
+The mobile student application is available at `/app`. It uses Laravel Sanctum bearer tokens and is built with React 18, Framework7 React, and Vite.
+
+### Setup
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+```
+
+Development:
+
+```bash
+npm run dev
+php artisan serve
+```
+
+Production build:
+
+```bash
+npm run build
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000/app`. Existing Blade pages remain at `/dashboard`, `/courses`, `/sessions`, `/reports`, and `/leaves`.
+
+### API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/auth/login` | Student or API login |
+| POST | `/api/v1/auth/logout` | Revoke the current token |
+| GET | `/api/v1/auth/me` | Current user |
+| GET | `/api/v1/student/home` | Open sessions, course rates, recent attendance |
+| GET | `/api/v1/student/courses` | Enrolled courses and attendance rates |
+| GET | `/api/v1/student/history?course_id=` | Student attendance history |
+| GET | `/api/v1/sessions/open` | Open sessions for enrolled courses |
+| POST | `/api/v1/scan/check-in` | Secure QR/manual check-in |
+| GET | `/api/v1/leaves` | Own leave requests |
+| POST | `/api/v1/leaves` | Create a leave request |
+| POST | `/api/v1/profile/photo` | Upload or replace the authenticated user's profile photo |
+| DELETE | `/api/v1/profile/photo` | Remove the authenticated user's profile photo |
+
+All authenticated endpoints use `Authorization: Bearer <token>`. Tokens expire after 12 hours.
+
+### Demo
+
+1. Run migrations and seed demo accounts.
+2. Sign in as `student1@beltei.edu.kh` with password `password` at `/app`.
+3. Open `/dashboard` with an admin or lecturer account to open a course session.
+4. Scan the session QR or open `/app/scan?s=<session_id>&c=<code>`, allow Location, and submit.
+5. Add the app to the phone home screen. Camera and geolocation require HTTPS or `localhost`.

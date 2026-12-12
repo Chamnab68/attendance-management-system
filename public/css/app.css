@@ -27,6 +27,18 @@ h1{font-size:1.65rem} h2{font-size:1.15rem} h3{font-size:1rem}
 .rail svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .me{margin-top:auto;padding:14px 10px 4px;border-top:1px solid rgba(255,255,255,.12);display:flex;gap:10px;align-items:center}
 .ava{width:38px;height:38px;border-radius:50%;background:var(--ink3);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.ava-photo{object-fit:cover;border:2px solid rgba(255,255,255,.85)}
+.profile-link{display:flex;text-decoration:none}
+.profile-page-card{display:grid;justify-items:center;text-align:center;max-width:520px;margin:auto}
+.profile-photo-section{margin:8px}
+.profile-photo-large,.profile-photo-fallback{width:150px;height:150px;border-radius:50%;object-fit:cover}
+.profile-photo-large{border:5px solid #fff;box-shadow:0 10px 28px rgba(16,40,74,.18)}
+.profile-photo-fallback{background:var(--ink3);color:#fff;display:grid;place-items:center;font-size:3.2rem;font-weight:800}
+.profile-details{margin:14px 0}
+.profile-details h2{margin:0 0 4px}
+.profile-details p{margin:4px 0}
+.profile-upload-form{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.profile-upload-form input{display:none}
 .me small{display:block;color:#9fb3d3;font-size:.75rem}
 .me button{margin-left:auto;background:none;border:0;color:#9fb3d3;cursor:pointer;font:inherit;font-size:.8rem;padding:4px}
 .me button:hover{color:#fff}

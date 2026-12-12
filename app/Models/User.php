@@ -12,6 +12,7 @@ class User extends Authenticatable
 
     protected $guarded = [];
     protected $hidden = ['password', 'remember_token', 'device_hash'];
+    protected $appends = ['profile_photo_url'];
 
     protected function casts(): array
     {
@@ -144,6 +145,12 @@ class User extends Authenticatable
     public function isStudent(): bool { return $this->role === 'student'; }
     public function roleLabel(): string { return __('roles.'.$this->role); }
     public function initials(): string { return mb_substr($this->name, 0, 1); }
+    public function getProfilePhotoUrlAttribute(): ?string
+    {
+        if (!$this->profile_photo) return null;
+        $version = $this->updated_at?->timestamp ?? time();
+        return asset('storage/'.$this->profile_photo).'?v='.$version;
+    }
 
     public function taught() { return $this->hasMany(Course::class, 'lecturer_id'); }
     public function enrolled() { return $this->belongsToMany(Course::class, 'enrollments', 'user_id', 'course_id'); }

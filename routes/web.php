@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\{AuditController, AuthController, CourseController, DashboardController, LeaveController, ReportController, ScanController, SessionController, StaffController, UserController};
+use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -33,8 +34,13 @@ Route::get('/login', [AuthController::class, 'show'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1'); // brute-force protection
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
 
+Route::get('/app/{any?}', fn () => view('app'))->where('any', '.*');
+
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index']);
+    Route::get('/profile', [ProfileController::class, 'show']);
+    Route::post('/profile/photo', [ProfileController::class, 'update']);
+    Route::delete('/profile/photo', [ProfileController::class, 'destroy']);
 
     // Student
     Route::middleware('role:student')->group(function () {
